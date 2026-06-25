@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-card">
+      <div>
+        <p class="eyebrow">Task manager</p>
+        <h1>Simple, reliable to-do tracking</h1>
+        <p class="hero-copy">Capture tasks, mark progress, sort by active or completed items, and keep everything safe with localStorage.</p>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="card task-entry-card" aria-labelledby="task-entry-title">
+        <div class="card-header">
+          <div>
+            <p id="task-entry-title" class="card-title">Add a new task</p>
+            <p class="card-subtitle">Type your task and press Enter or click Add.</p>
+          </div>
+        </div>
+
+        <form id="taskForm" class="task-form" novalidate>
+          <label for="taskInput" class="visually-hidden">New task</label>
+          <input type="text" id="taskInput" name="task" placeholder="What needs to be done?" autocomplete="off" aria-describedby="validationMessage" />
+          <button type="submit" class="primary-button">Add Task</button>
+        </form>
+
+        <p id="validationMessage" class="validation-message" aria-live="assertive"></p>
+      </section>
+
+      <section class="card task-list-card" aria-labelledby="task-list-title">
+        <div class="card-header">
+          <div>
+            <p id="task-list-title" class="card-title">Your tasks</p>
+            <p class="card-subtitle">Manage tasks with edit, complete, or delete actions.</p>
+          </div>
+          <button id="clearCompletedBtn" class="secondary-button" type="button">Clear completed</button>
+        </div>
+
+        <div class="filters" role="group" aria-label="Task filter options">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="active" type="button">Active</button>
+          <button class="filter-btn" data-filter="completed" type="button">Completed</button>
+        </div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-illustration" aria-hidden="true">🗂️</div>
+          <p class="empty-title">Nothing to do yet</p>
+          <p class="empty-message">Add your first task to see it appear here. You can filter, edit, and complete tasks.</p>
+        </div>
+
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <footer class="stats-footer">
+      <div class="counter-card">
+        <p class="counter-label">Total tasks</p>
+        <p id="totalCount" class="counter-value">0</p>
+      </div>
+      <div class="counter-card">
+        <p class="counter-label">Active</p>
+        <p id="activeCount" class="counter-value">0</p>
+      </div>
+      <div class="counter-card">
+        <p class="counter-label">Completed</p>
+        <p id="completedCount" class="counter-value">0</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
